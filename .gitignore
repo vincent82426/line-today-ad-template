@@ -1,0 +1,7 @@
+# Local editing files and access links must never be published.
+/app.js
+/editor.html
+link.txt
+*-Link.txt
+*.key
+.env*

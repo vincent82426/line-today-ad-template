@@ -2,9 +2,13 @@
 
 用於 LINE TODAY「看看」沉浸式廣告的靜態圖片製作與卡片預覽。上傳主圖與廠商 Logo，調整裁切、廠商名稱、標題和內文，再下載素材。
 
-## 本機使用
+## 專屬連結
 
-在專案根目錄執行 `python3 -m http.server 3000`，再從現代瀏覽器開啟 `http://localhost:3000`。
+開啟完整的專屬連結即可使用。直接開首頁會看到提示。分享時請保留網址尾端的 `#k=` 及其後所有字元，並限於信任的對象。任何取得完整連結的人都可以使用及轉傳，請勿把連結放在 GitHub、公開文件或網址縮短服務。
+
+GitHub Pages 提供公開的入口、樣式、字型、示範素材和加密檔。編輯介面與執行程式封裝在 `editor.bin`。瀏覽器使用網址片段內的 256 位元隨機金鑰，在本機以 AES-GCM 驗證並解密。網址片段不會隨 HTTP 請求傳給網站，但可能保留在瀏覽紀錄、書籤或同步裝置中。網站不會把金鑰寫入 Cookie、localStorage 或 sessionStorage。
+
+此機制限制新版線上編輯器的開啟方式。持有連結的人可以取得解密後的程式。更換連結無法收回已下載的副本、已開啟的分頁或先前已公開的歷史版本。若需依帳號撤銷權限，須使用具備身分驗證的伺服器。
 
 ## 圖片與版型
 
@@ -18,9 +22,16 @@
 
 [LINE 官方進稿規格與設計指南](https://tw.linebiz.com/download/line-guaranteed-ads/)
 
-## GitHub Pages
+## 維護與發布
 
-將這個目錄的內容提交到 `main`。在 GitHub 儲存庫設定的 **Pages** 頁面，選擇 **Deploy from a branch → main → /(root)**，儲存後即可發布。網頁可以直接由瀏覽器執行，無須建置步驟。
+使用 Node.js 20 以上版本，無需安裝套件。請將完整連結另存為儲存庫以外的 `../line-private/link.txt`，僅放網址一行，並妥善備份。遺失連結且無其他備份時，無法從加密檔還原編輯器。
+
+1. 在專案根目錄執行 `node tools/editor.mjs unpack ../line-private`，還原 `editor.html`（頁面內容）和 `app.js`。還原時不會覆寫既有檔案。
+2. 在私人目錄修改編輯器，執行 `node --check ../line-private/app.js` 與 `node tools/editor.mjs pack ../line-private`。這會以原連結和全新的隨機 IV 更新加密檔。入口、公開樣式和素材可直接在專案中修改。
+3. 執行 `python3 -m http.server 3000 --bind 127.0.0.1`，以 `http://127.0.0.1:3000/` 測試未授權的提示。再將完整連結從 `#` 開始的部分附加到測試網址，確認可開啟及下載。請勿在私人目錄啟動伺服器。
+4. 確認提交內容沒有完整連結或明文編輯器，推送至 `main`。GitHub Pages 從此分支根目錄發布。
+
+若要更換連結，先將已還原的 `editor.html` 和 `app.js` 複製到儲存庫外另一個空目錄，再以 `node tools/editor.mjs new-link ../line-new` 指定該目錄。這會建立新的 `link.txt` 並重新加密。測試後只發布更新的 `editor.bin`，另行私下分享新連結。
 
 [GitHub Pages 發布設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 

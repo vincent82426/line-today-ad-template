@@ -56,7 +56,7 @@ a { color: inherit; }
 .placement { display: flex; align-items: center; gap: 8px; color: var(--forest); }
 .placement span { width: 7px; height: 7px; border-radius: 50%; background: #2f9966; }
 .intro h1 { margin: 8px 0 9px; font-size: clamp(38px, 4.15vw, 64px); line-height: 1.15; letter-spacing: -.07em; font-weight: 850; }
-.mobile-preview-link { display: none; }
+.mobile-preview-link { display: none; border: 0; padding: 0; background: none; text-decoration: underline; }
 .editor-section { padding: 17px 0; border-top: 1px solid var(--border); }
 .section-heading, .field-label, .preview-header, .preview-footer, .logo-control { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 h2 { margin: 0; }
@@ -167,3 +167,9 @@ input[type="range"], input[type="checkbox"] { accent-color: #2e7655; }
   .mode button, .button { font-size: 11px; padding-inline: 6px; }
   .upload-content { gap: 6px; }
 }
+
+.entry { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 24px; font-family: system-ui, sans-serif; }
+.entry section { width: min(100%, 420px); padding: clamp(24px, 5vw, 40px); background: #fffcf8; border: 1px solid var(--border); border-radius: 20px; }
+.entry .placement { margin: 0; font-family: var(--mono), sans-serif; }
+.entry h1 { margin: 12px 0; font-size: 32px; line-height: 1.25; letter-spacing: -.04em; }
+#notice { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
